@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Topple Lab — 2D Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #10141d;
+    color: #f2f0e8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    width: 1280px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+  #toolbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    background: #1c2331;
+    border-bottom: 2px solid #2e3850;
+    flex-wrap: wrap;
+  }
+  #toolbar .logo {
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: #ffd94a;
+    margin-right: 8px;
+    white-space: nowrap;
+  }
+  #toolbar .group {
+    display: flex;
+    gap: 4px;
+    padding: 0 8px;
+    border-left: 1px solid #2e3850;
+    align-items: center;
+  }
+  #toolbar .group:first-of-type { border-left: none; }
+  button {
+    background: #2a3347;
+    color: #e8e6da;
+    border: 1px solid #46536e;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button:hover { background: #38445e; }
+  button.active {
+    background: #ffd94a;
+    color: #1c2331;
+    border-color: #ffd94a;
+    font-weight: 700;
+  }
+  button.mat-wood.active { background: #d9a441; border-color: #d9a441; }
+  button.mat-steel.active { background: #7d8ca3; border-color: #7d8ca3; color: #141a26; }
+  button.mat-rubber.active { background: #e86a8a; border-color: #e86a8a; }
+  button.mat-ice.active { background: #7fd4e6; border-color: #7fd4e6; color: #141a26; }
+  #game {
+    display: block;
+    width: 1280px;
+    height: 720px;
+    cursor: crosshair;
+    touch-action: none;
+  }
+  #status {
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #9aa3b5;
+    background: #161b26;
+  }
+  #help {
+    padding: 8px 14px 12px;
+    font-size: 13px;
+    color: #9aa3b5;
+    background: #161b26;
+    line-height: 1.5;
+  }
+  #help b { color: #e8e6da; }
+  #help .tip { color: #ffd94a; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <span class="logo">🧱 TOPPLE LAB</span>
+  <div class="group">
+    <button data-tool="box" class="active">▣ Box <span>1</span></button>
+    <button data-tool="ball">● Ball <span>2</span></button>
+    <button data-tool="plank">▬ Plank <span>3</span></button>
+    <button data-tool="wheel">◉ Wheel <span>4</span></button>
+    <button data-tool="rope">〰 Rope <span>5</span></button>
+    <button data-tool="bomb">💣 Bomb <span>6</span></button>
+    <button data-tool="grab">✋ Grab <span>7</span></button>
+  </div>
+  <div class="group">
+    <button data-material="wood" class="mat-wood active">Wood</button>
+    <button data-material="steel" class="mat-steel">Steel</button>
+    <button data-material="rubber" class="mat-rubber">Rubber</button>
+    <button data-material="ice" class="mat-ice">Ice</button>
+  </div>
+  <div class="group">
+    <button data-preset="tower">Tower</button>
+    <button data-preset="bridge">Bridge</button>
+    <button data-preset="vehicle">Vehicle</button>
+    <button data-preset="perch">⭐ Challenge</button>
+  </div>
+  <div class="group">
+    <button id="btn-pause">⏸ Pause</button>
+    <button id="btn-gravity">🌍 Gravity: On</button>
+    <button id="btn-clear">🗑 Clear</button>
+  </div>
+</div>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="status">Topple Lab</div>
+<div id="help">
+  <b>Click</b> to spawn · <b>drag</b> to fling · <b>drag a part</b> to grab and throw it ·
+  <b>R</b> rotate · <b>wheel</b> resize · <b>Space</b> pause · <b>G</b> zero-G · <b>C</b> clear ·
+  <b>Del</b> remove a part · knock the ★ off its perch!
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
